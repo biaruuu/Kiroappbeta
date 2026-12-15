@@ -1,0 +1,247 @@
+package com.biaruuu.kiro.ui.detail
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.viewModelScope
+import com.biaruuu.kiro.data.AniListRepository
+import com.biaruuu.kiro.data.Anime
+import com.biaruuu.kiro.data.AnimeCache
+import com.biaruuu.kiro.data.AnimeDetail
+import com.biaruuu.kiro.data.ApiErrors
+import com.biaruuu.kiro.data.EpisodeInfo
+import com.biaruuu.kiro.data.SeasonEntry
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+
+/**
+ * [base] is whatever we already knew from the list the user tapped on, so the page has a title and
+ * artwork on the first frame. [detail] arrives once the full data has downloaded, and [trailers]
+ * (YouTube ids, best first) fill in as each source answers.
+ */
+data class DetailUiState(
+    val base: Anime? = null,
+    val detail: AnimeDetail? = null,
+    val trailers: List<String> = emptyList(),
+    val episodes: List<EpisodeInfo> = emptyList(),
+    val seasons: List<SeasonEntry> = emptyList(),
+    val similar: List<Anime> = emptyList(),
+    val loading: Boolean = true,
+    val error: String? = null,
+)
+
+class DetailViewModel(private val animeId: Int) : ViewModel() {
+
+    private val cachedDetail = AniListRepository.cachedDetail(animeId)
+    private val _state = MutableStateFlow(
+        DetailUiState(
+            base = cachedDetail?.anime ?: AnimeCache.get(animeId),
+            detail = cachedDetail,
+            loading = cachedDetail == null,
+            episodes = cachedDetail?.episodes.orEmpty(),
+            seasons = AniListRepository.cachedSeasons(animeId).orEmpty(),
+        ),
+    )
+    val state: StateFlow<DetailUiState> = _state.asStateFlow()
+
+    /** Where the page was scrolled to, so coming back from More Details lands in the same spot. */
+    var savedIndex: Int = 0
+    var savedOffset: Int = 0
+
+    private var tmdb: List<String> = AniListRepository.cachedTmdbTrailers(animeId).orEmpty()
+    private var anilist: List<String> = cachedDetail?.trailerIds.orEmpty()
+    private var jikan: List<String> = emptyList()
+    private var mal: List<EpisodeInfo> = emptyList()
+    private var tmdbEps: List<EpisodeInfo> = AniListRepository.cachedTmdbEpisodes(animeId).orEmpty()
+
+    init {
+        publishTrailers()
+        load()
+    }
+
+    private fun publishTrailers() {
+        val ids = (tmdb + anilist + jikan).distinct()
+        _state.update { it.copy(trailers = ids) }
+    }
+
+    /**
+     * AniList knows how many episodes there are (and some names); MyAnimeList adds the real
+     * names, air dates and thumbnails. Both are merged by episode number.
+     */
+    private fun publishEpisodes(detail: AnimeDetail) {
+        val base = detail.episodes
+        if (mal.isEmpty() && tmdbEps.isEmpty()) {
+            _state.update { it.copy(episodes = base) }
+            return
+        }
+        val malBy = mal.associateBy { it.number }
+        val tmdbBy = tmdbEps.associateBy { it.number }
+        val baseBy = base.associateBy { it.number }
+        val numbers = (base.map { it.number } + mal.map { it.number } + tmdbEps.map { it.number })
+            .distinct().sorted()
+        // TMDB first (names, plot, stills, runtime), then MyAnimeList, then AniList.
+        val merged = numbers.map { n ->
+            val t = tmdbBy[n]
+            val m = malBy[n]
+            val a = baseBy[n]
+            EpisodeInfo(
+                n,
+                t?.title ?: m?.title ?: a?.title,
+                t?.thumbnailUrl ?: a?.thumbnailUrl ?: m?.thumbnailUrl,
+                t?.durationMinutes?.takeIf { it > 0 } ?: detail.durationMinutes,
+                t?.airDate ?: a?.airDate ?: m?.airDate,
+                t?.overview,
+            )
+        }
+        _state.update { it.copy(episodes = merged) }
+    }
+
+    private fun loadTmdbEpisodes(detail: AnimeDetail) {
+        if (tmdbEps.isNotEmpty()) {
+            publishEpisodes(detail)
+            return
+        }
+        viewModelScope.launch {
+            try {
+                tmdbEps = AniListRepository.tmdbEpisodes(detail.anime, detail.startDate)
+                publishEpisodes(detail)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                // Falls back to MyAnimeList / AniList names.
+            }
+        }
+    }
+
+    private fun loadEpisodeNames(detail: AnimeDetail) {
+        if (detail.malId <= 0) return
+        AniListRepository.cachedEpisodes(detail.malId)?.let {
+            mal = it
+            publishEpisodes(detail)
+            return
+        }
+        viewModelScope.launch {
+            try {
+                mal = AniListRepository.episodes(detail.malId)
+                publishEpisodes(detail)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                // Names are optional; the numbered list still works.
+            }
+        }
+    }
+
+    private fun loadSimilar() {
+        viewModelScope.launch {
+            try {
+                val list = AniListRepository.similar(animeId)
+                _state.update { it.copy(similar = list) }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                // The tab just shows an empty message.
+            }
+        }
+    }
+
+    private fun loadSeasons() {
+        viewModelScope.launch {
+            try {
+                val list = AniListRepository.seasons(animeId)
+                _state.update { it.copy(seasons = list) }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                // The dropdown just stays hidden.
+            }
+        }
+    }
+
+    /** Page data and trailer lookups run at the same time, never one after the other. */
+    fun load() {
+        _state.update { it.copy(loading = it.detail == null, error = null) }
+        val baseReady = CompletableDeferred<Anime?>()
+        _state.value.base?.let { baseReady.complete(it) }
+
+        loadSeasons()
+        loadSimilar()
+        cachedDetail?.let {
+            loadEpisodeNames(it)
+            loadTmdbEpisodes(it)
+        }
+
+        viewModelScope.launch {
+            try {
+                val detail = AniListRepository.loadDetail(animeId)
+                anilist = detail.trailerIds
+                _state.update { it.copy(base = detail.anime, detail = detail, loading = false) }
+                baseReady.complete(detail.anime)
+                publishTrailers()
+                publishEpisodes(detail)
+                loadEpisodeNames(detail)
+                loadTmdbEpisodes(detail)
+                loadJikanIfNeeded(detail.malId)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                baseReady.complete(null)
+                // Keep showing what we already have (cached page) instead of an error screen.
+                _state.update {
+                    it.copy(loading = false, error = if (it.base == null) ApiErrors.userMessage(e) else null)
+                }
+            }
+        }
+
+        if (tmdb.isEmpty()) {
+            viewModelScope.launch {
+                val anime = baseReady.await() ?: return@launch
+                repeat(2) { attempt ->
+                    try {
+                        tmdb = AniListRepository.tmdbTrailers(anime)
+                        publishTrailers()
+                        _state.value.detail?.let { loadJikanIfNeeded(it.malId) }
+                        return@launch
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (_: Exception) {
+                        // TMDB unavailable: try once more, the other sources still apply.
+                        kotlinx.coroutines.delay(1_500L)
+                    }
+                }
+            }
+        }
+    }
+
+    private var jikanStarted = false
+
+    /** Last resort when TMDB and AniList have no trailer: MyAnimeList's, retried if the lookup is throttled. */
+    private fun loadJikanIfNeeded(malId: Int) {
+        if (jikanStarted || malId <= 0 || tmdb.isNotEmpty() || anilist.isNotEmpty() || jikan.isNotEmpty()) return
+        jikanStarted = true
+        viewModelScope.launch {
+            repeat(3) { attempt ->
+                try {
+                    jikan = AniListRepository.jikanTrailers(malId)
+                    if (jikan.isNotEmpty()) {
+                        publishTrailers()
+                        return@launch
+                    }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (_: Exception) {
+                }
+                kotlinx.coroutines.delay(1_500L * (attempt + 1))
+            }
+        }
+    }
+
+    class Factory(private val animeId: Int) : ViewModelProvider.Factory {
+        @Suppress("UNCHECKED_CAST")
+        override fun <T : ViewModel> create(modelClass: Class<T>): T = DetailViewModel(animeId) as T
+    }
+}

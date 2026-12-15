@@ -1,0 +1,399 @@
+## [1.0.68]
+
+- Language chips now sit below each title and always show EN / EN for audio and subtitles. Shows with a Filipino dub also show FIL.
+- Sort and Filter are now icons beside the Popular, New or Alphabetical heading.
+- Choose Newest to see shows with new episodes grouped under Last 24 Hours, Last 7 Days and Last 30 Days. Each title shows when its latest episode aired, like “15 hours ago”.
+- Test build: not yet checked on a device.
+
+## [1.0.67]
+
+- Browse page redone to match the reference: a "Browse" header with the search icon, tabs for All Anime, Simulcasts and Anime Genres, and a two-column poster grid. Each card shows the audio and subtitle language above the poster, the title below it, a ⋮ menu, and a blue bookmark corner when the title is in your Watchlist.
+- Card ⋮ menu: Add to / Remove from Watchlist, Watch Now, Share and Mark as Watched.
+- New Sort page (Popularity, Newest, Alphabetical) and Filter page (All / Series / Movies and All / Subtitled / Dubbed), opened from the Filter and Sort buttons at the top of All Anime. The Update buttons only turn blue when something changed.
+- Search is now behind the search icon and keeps your recent searches and suggestions.
+- First version with no reference screenshot: the Filter / Sort button row, the Simulcasts tab (what is airing now), the Anime Genres tiles and the audio language chip (FIL for titles with a Filipino dub, otherwise JA).
+- Test build: not yet checked on a device.
+
+## [1.0.66]
+
+- Downloads tab: "Manage" is white like on History, and the divider line under it is back, so the posters start at the same height as History.
+- The Manage row is now one shared piece used by History, Downloads and the downloaded-episodes page, so they stay identical (the episodes page had a blue Manage too; it is white now).
+- Episode names on History and Downloads cards are always one line (cut with "..." when long), so every card is the same height and the grid fits.
+- Test build: not yet checked on a device.
+
+## [1.0.65]
+
+- Downloads: you now pick English Dub or Japanese Dub (only the ones the episode has). Downloads are saved with the audio you picked, and the lookup waits a little longer so a slower English dub can show up.
+- Downloads tab: closer to the reference. Posters are 2:3 with a 10 dp gap, bigger titles, and "Manage" is in the accent colour.
+- Tapping a series in Downloads opens a page that looks like History: the same cards with the episode name, "E1 • Dub English | Sub", the Watched tag and progress, Manage > Select / Delete All Downloads, and a ⋮ menu (Series Info, Share, Delete Download).
+- The download queue is now its own page (instead of a pop-up sheet) with a strip on top of Downloads showing a progress ring, speed and time left. Rows show the episode, status and a ⋮ menu (Pause, Download First, Move Up/Down, Cancel Download, Retry). The queue design is a guess: no reference screenshot.
+- Test build: not yet checked on a device.
+
+## [1.0.64]
+
+- My Lists > Downloads now shows your downloaded series as a two-column poster grid with "N Episodes" under each title, like the reference. Newest download first.
+- Manage on Downloads: Select (tick several series, then Remove) or Delete All Downloads. The ⋮ on a card opens the series or deletes its downloads.
+- You can now choose the audio when you download: Japanese, English dub or Filipino dub (only the ones the episode has). "Download all" asks once for the whole batch. Me > Download > Download audio can remember Japanese or English so it stops asking.
+- If you download an episode again in another audio, Kiro asks before replacing the old download. The tick on an episode now has "Change audio".
+- Downloaded episodes show their audio, and watching one offline records the right audio in History.
+- Test build: not yet checked on a device.
+
+## [1.0.63]
+
+- Fixed a crash in Search when two results had the same title (for example "Dororo"): the suggestion list now shows each title once.
+- Test build: not yet checked on a device.
+
+## [1.0.62]
+
+- History: each card now shows the episode's real name (for example "Asta and Yuno") instead of "Episode 11". Names are looked up when you open History, saved, and filled in for older entries. If no name can be found, "Episode N" is shown.
+- History: the series name on a card drops a trailing "Season 2" / "Part 2" tag.
+- My Lists: small spacing fixes to the title, tab row, Manage row and the text under each card, a slightly larger ⋮ and a Medium-weight "Watched" tag.
+- Bottom bar: icons moved up 3 dp and the selected My Lists icon is an outline bookmark.
+- Test build: not yet checked on a device.
+
+## [1.0.61]
+
+- Create / Rename Kirolist page now follows the reference: the name field sits in the middle of the screen, the hint "List Name" floats up into a small label as soon as you type, and the button is a 36 dp pill that stays outlined until there is a name.
+- Kirolists tab: new card size and spacing, "Create New List" and the ⋮ menu (Rename, Delete List) placed as in the reference.
+- All My Lists confirm dialogs (Delete Kirolist, Clear History, Downloads) now share one dialog with the reference's size, fonts and button spacing.
+- History: long episode titles wrap onto two lines and the language line is cut with "…" before the ⋮, like the reference. The language line now shows what you actually used when you watched (for example "Dub Filipino | Sub" or "Dub Japanese | Sub"). Older entries show what the series offers until you watch it again.
+- Test build: not yet checked on a device.
+
+## [1.0.60]
+
+- History tab: text sizes, the "Watched" tag, the Select bar, the Clear History dialog, the empty state and the message bar now use sizes and spacing measured from the reference instead of estimates.
+- In Select mode the tabs dim and can't be swiped or tapped until you tap Cancel, and a ticked card is shown at full brightness.
+- The message bars (toasts) and the Select bar use the system font like the reference, and the info bar's icon and text line up with the UNDO bar.
+- Test build: not yet checked on a device.
+
+## [1.0.59]
+
+- The History tab now follows the reference: a two-column grid of episode cards (series title, episode title, "E<n> • Sub" line, "Watched" tag, ⋮ menu), a "Manage" row, and an empty state with a Browse All button.
+- Manage has Select and Clear History. Select lets you tick several episodes and remove them from a bottom bar, with an UNDO message. Clear History asks first and resets saved watch progress.
+- The same series can now appear in History more than once when you watched different episodes of it.
+- The UNDO message bar is now 44 dp tall and the info icon is steel blue, like the reference.
+- Test build: not yet checked on a device.
+
+## [1.0.58]
+
+- The blue line under the My Lists tabs is now centred on each tab's title (a little wider than the text on both sides).
+- New ⋮ menus: the Watchlist row shows Remove from Watchlist, Series Info and Share; Home cards show Add/Remove Watchlist, Watch Now, Share and Mark as Watched; the details page menu has Mark as Watched (plus Add to Kirolist); episodes have Mark as Watched / Unwatched and Share.
+- Mark as Watched marks every aired episode of a series (or a single episode) and shows "successfully marked as watched" with an UNDO button.
+- New share sheet with your installed apps (Instagram, Facebook, Messages and others when installed), Copy Link and More Options, and a new portrait share picture with "Check Out <title>" and the Kiro mark. Shared links open the title's AniList page. There is no QR code option in this build.
+- Messages in the app now all use the same toast style, with success, error and info variants.
+- Removed Rating (the Rate option, the rating sheet, saved ratings, and the Rated counts and achievements). The average score is still shown, but is no longer tappable.
+- Test build: not yet checked on a device.
+
+## [1.0.57]
+
+- Sort and Filter pages now match the reference: Sort has Recent Activity, Date Updated, Date Watched, Date Added and Alphabetical; Filter has Favorites Only, Series / Movies and Language (All, Subtitled Only, Dubbed Only), with an "Update" button that only turns on when something changed.
+- The heart now marks a Favorite inside your Watchlist and never removes the title. "Favorites Only" in Filter shows just those. Use "Remove from Watchlist" in the row menu to remove a title.
+- Removed the Status feature (Watching, Plan to watch, On hold, Dropped) and its saved data, plus the Completed / Rated counts in Backup and Stats. The bookmark button on the details page now adds or removes the title from your Watchlist.
+- The blue line under the My Lists tabs now fits each tab exactly, slides when you swipe, and sits on the divider.
+- Test build: not yet checked on a device.
+
+## [1.0.56]
+
+- Fixed a crash when closing the Sort page (and the other My Lists pages) with a quick double tap.
+- Watchlist rows now follow the reference layout: poster, title, "Start / Resume Watching" line and language icons are placed as measured, and the heart and three-dot menu sit on the right.
+- The heart is a white outline when a title is not saved and a solid white heart when it is saved. It pops when tapped and the title stays in the list until you leave the page.
+- The Watchlist now only shows titles you added. The Filter page only has All and Favourites; Watching, Plan to watch, On hold and Dropped are no longer shown in My Lists (your data is kept).
+- Test build: not yet checked on a device.
+
+## [1.0.55]
+
+- My Lists is redone in the new style. The tabs are now Watchlist, Kirolists, History and Downloads, with a search button in the header.
+- Watchlist shows each title as a row with its poster, "Start Watching / Resume Watching / Rewatch" line, a heart and a three-dot menu. A sort button and a filter button sit above the list.
+- New Sort page (Recent Activity, Date Watched, Date Added, Alphabetical, Average Rating, with an order choice) and a Filter page (All, Favourites, Watching, Plan to watch, On hold, Dropped). Your choice is remembered.
+- New Kirolists: make up to 10 lists of your own, rename or delete them, and add titles from an anime's page ("Add to Kirolist" in its menu).
+- Confirmations now appear as a white bar at the bottom ("Added to ...", "... successfully created") for everything in My Lists.
+- The details menu now says Watchlist instead of Favourites.
+- The old Completed, Rated and per-status tabs and the profile header are gone from My Lists (your data is kept).
+- Test build: not yet checked on a device.
+
+## [1.0.54]
+
+- Fixed the details page tabs: "More Like This" was hidden and the blue underline stretched across the whole screen. Both tabs now sit left-aligned with an underline only under the selected one.
+- Episode titles on the details page are smaller (14 sp), and the first episode now starts closer to the Download All row.
+- The Start / Resume bar is solid black behind the buttons and the navigation area, so episode rows no longer show through it.
+- Smaller rating score and language chips, the header sits a little lower, and titles with few genres show a few more tags.
+- Test build: not yet checked on a device.
+
+## [1.0.53]
+
+- Details page header now follows the reference layout: the title art sits lower (about half way down the screen), is smaller, and the picture fades into black just below it.
+- Age tile is slightly narrower, language chips are closer together, and genres and chips are brighter.
+- Rating row has white stars, a bold score and a small filled arrow. My List and Share are blue with a proper share icon, closer together. More Details is smaller. Spacing between these rows is tighter.
+- Episodes / More Like This tabs are now left-aligned and sized to their text, with smaller text and a thin divider.
+- The season row now shows for every title (the arrow and Seasons page only appear when there is more than one season). Sort uses the three-bar icon and Download All is smaller.
+- Watched episodes dim their thumbnail and show the replay icon and a "Watched" label; episode titles stay white.
+- Bottom bar: the button ends where the reference does, with an outlined play icon, and the round button uses a bookmark-with-check icon.
+- Test build: not yet checked on a device.
+
+## [1.0.52]
+
+- The small diamonds are gone.
+- Details page episodes are more compact: rows are 98 dp tall, the language chips, download button and menu share one line, and each unwatched episode shows its length on the thumbnail. The season row is 52 dp.
+- Genres on the details page now show the AniList genres plus the strongest tags (up to 8) across two lines next to the age tile and language chips, instead of about three.
+- Text on the details page no longer grows past 115% of the normal size, so rows, tabs and cards stay compact on phones with large font settings.
+- Switching between Episodes and More Like This fades smoothly, keeps each tab's place, and you can swipe sideways to switch.
+- Test build: not yet checked on a device.
+
+## [1.0.51]
+
+- Details page scrolling: removed the blur that was sitting over the trailer video, and made the background language checks wait until you stop scrolling, run one at a time, and never crash the page if a source fails.
+- Language checks no longer redraw every episode when one finishes, and their results are saved in the background.
+- Episode lists no longer look up Filipino dubs while drawing, thumbnails are loaded at their on-screen size, and duplicate episode numbers are ignored.
+- Small diamond between the age tile and the language chips on the hero and the details page.
+- Cards keep the EN audio and EN subtitle chips. On the details page, each episode's chips still come from the audio sources found for it, dimmed until checked.
+- Test build: not yet checked on a device.
+
+## [1.0.50]
+
+- The "EN" audio and "EN" subtitle chips are back on every card, the hero and the details page, exactly as before, with "FIL" added for shows in the Filipino dub library. The Kitsu lookup is gone.
+- On the details page each episode now checks which audio and subtitle sources it really has. Until an episode is checked its chips look dimmer; once checked, only what was found stays (no English dub source means no EN audio chip, no English subtitle track means no EN subtitle chip). Episodes are checked as you scroll, a couple at a time, and the results are remembered for a week.
+- More Details lists the audio and subtitle languages found in the episodes checked so far, and says how many were checked.
+- Hard-subbed streams have no subtitle track, so they do not count as English subtitles.
+- Test build: not yet checked on a device.
+
+## [1.0.49]
+
+- The "EN" audio and "EN" subtitle chips are back on cards, the hero, the details page and episode rows. Kiro now asks Kitsu, once per title, which English dub and English subtitles exist, and shows a chip only when Kitsu says so. Streams you play or download still add proof for that episode. "FIL" still comes from the Filipino dub library.
+- Kitsu answers per show, so every episode of a show shows the show's chips. A title Kitsu doesn't know shows no EN chips.
+- Test build: not yet checked on a device or against the live Kitsu service.
+
+## [1.0.48]
+
+- Language chips are now honest. "EN" audio and "EN" subtitle chips only show once Kiro has actually seen an English dub or English subtitles in a stream for that title or episode (after you play or download it); "FIL" still shows for shows in the Filipino dub library. With nothing verified, no chips are shown. More Details lists only verified audio and subtitle languages.
+- Details page: the art now stays in place and darkens while the page scrolls over it, like the reference. Tabs, the season row and the sort row scroll away instead of staying pinned.
+- Details header is a dark, softly blurred bar once you scroll, with the page passing under it.
+- Better fit on every screen: art height limited on short or landscape screens, thumbnails shrink on narrow phones, two-column episodes and three or four column More Like This on tablets, screen cut-outs respected, and the bottom button grows with large text.
+- The details page keeps its scroll position when you come back from More Details, and keeps its tab, sort and open sheets when you rotate.
+- Test build: not yet checked on a device.
+
+## [1.0.47]
+
+- Details page redesigned: full-width art with the title logo, then the age tile, language chips, genres, a star rating row (tap to rate), My List and Share, and a short description with "More Details".
+- Header floats over the art with a close button and a menu (status, rate, favourites, share); it turns solid black with the title once you scroll.
+- "Episodes" and "More Like This" tabs. More Like This shows a two-column grid of titles AniList users recommend.
+- Episodes: larger thumbnails, language chips, a menu per episode, watched episodes dimmed with a replay icon and a "Watched" tag, a sort sheet (Oldest / Newest) and "Download All".
+- Shows with several seasons get a Seasons page with each season's episode count.
+- A pinned bar at the bottom: Start Watching, Resume Watching or Rewatch, plus a status button.
+- More Details page restyled: Content Advisory, Duration, Audio and Subtitles, with Cast and Credit kept. Audio and subtitles list only English, plus Filipino for dubbed shows.
+- Test build: not yet checked on a device.
+
+## [1.0.46]
+
+- Hero: the fade now darkens right behind the language chips and genres, so they stay readable on bright art (extra dark on very bright slides). The chips and genres are lighter.
+- The Home page no longer has a "Continue Watching" row; it is still in My Lists under Recently Watched.
+- Home header: a dark, softly blurred fade over the top of the hero, strongest at the very top and gone by the bottom edge, like the reference. It turns solid black once you scroll past the hero.
+- Age tile is a little wider with slightly larger text.
+- New Kiro logo: a blue circle with a K whose leg ends in a play triangle, in the header, the app icon and the launch screen. Two other designs are saved in the design/logo folder.
+- Test build: not yet checked on a device.
+
+## [1.0.45]
+
+- New Kiro logo: a blue circle with a bold white K. It is used in the Home header (32 dp, much smaller than before), on the app icon (including the themed icon) and on the launch screen.
+- Bottom bar is shorter (56 dp) with smaller icons (24 dp), closer to the reference.
+- Hero details: smaller "EN" labels and language icons, genres in a muted gray at a smaller size, and no more foggy shadow behind them. Genres now also show the strongest themes, up to six names.
+- Test build: not yet checked on a device.
+
+## [1.0.44]
+
+- Hero: the artwork now stays visible behind the logo, the details, the description and the button, with only a light fade at the bottom, so it is no longer a dark block. Hero art prefers an image with no title drawn into it, so the title is not shown twice.
+- Small text on the hero has a soft shadow so it stays readable on bright art.
+- Language icons and the age tile are smaller and closer to the text. Genres sit on one line when they fit, and wrap to two centred lines when they do not.
+- Header: the schedule icon is gone (Schedule is now a tab), the bell and search icons are larger, and the logo mark is bigger.
+- Bottom bar: "Simulcasts" is now "Schedule" with a calendar icon, and the icons are a little larger.
+- Card titles are on one line again and shrink slightly for long titles; row spacing is tighter.
+- Test build: not yet checked on a device.
+
+## [1.0.43]
+
+- Home header: the logo and icons now float directly on the hero art with only a faint dark fade, no blurred block. After the hero scrolls away the bar becomes plain black. The logo mark has no dark disc behind it, and the icons are tighter.
+- Hero: the title logo sits at the left, the genre line takes up to six names and wraps to two lines instead of being cut, and the button text is black on the blue pill.
+- Cards: titles can use two lines, and the "EN" labels are smaller.
+- Bottom bar now reads Home, My Lists, Browse, Simulcasts, Account. Simulcasts is the airing schedule; Community moved into the Account page.
+- Test build: not yet checked on a device.
+
+## [1.0.42]
+
+- Home, Browse and the bottom bar now use a new type scale: bold display type for headings, buttons, card titles and tabs, and DM Sans for descriptions and small text.
+- Spacing between Home rows is a little roomier on phones, following the measured layout of the reference page.
+- Test build: not yet checked on a device.
+
+## [1.0.41]
+
+- Fixes the crash on open: the blur library needs a background colour for the top bar, which was missing in 1.0.40.
+- If the blur ever crashes the app, it is switched off only for that version, so an update tries it again.
+
+## [1.0.40]
+
+- The frosted-glass blur on the Home top bar is back, using the Haze library (version 1.2.2, matched to the app's Compose version). The blur follows the posters and text that scroll under the bar.
+- Safety: if the app ever crashes with the blur library involved, the blur switches itself off on the next launch and the top bar stays a plain dark bar instead of crashing again.
+
+## [1.0.39]
+
+- Fixes the app closing when opened: the frosted-blur library added in 1.0.38 is removed, and the top bar now turns into a dark translucent bar when you scroll.
+- If the app ever closes unexpectedly again, the next launch shows the error text with a "Copy error" button so it can be sent for a fix.
+
+## [1.0.38]
+
+- Home text is smaller and matches Crunchyroll's sizes, so row headings are never cut off (they shrink a little if needed). "New Episodes on Kiro" replaces the long season title.
+- Every card and every hero slide shows the English microphone and subtitle icons (new thin outline icons); Filipino dubs get an extra FIL chip.
+- The hero age is a slanted tile and is always shown; the genre line shows up to four genres and drops whole genres instead of cutting words.
+- The hero has exactly six slides with thicker (8 dp) progress pills.
+- The top bar shows the app logo and, once you scroll, a frosted blurred background with a soft lower edge.
+- Saved titles show a proper bookmark ribbon; bottom bar labels are 11 sp and sit on one line.
+
+## [1.0.37]
+
+- Home now follows the Crunchyroll layout closely: full-bleed key art that fades into black with the title logo on its lower edge, then the age tile, language chips, genres, a three-line description, the blue "Start Watching" button with a bookmark button, and left-aligned page pills whose current one fills over five seconds (tap a pill to jump).
+- New top bar: the Kiro mark on the left and schedule, notifications and search on the right. It is see-through over the hero and turns solid black when you scroll.
+- Poster cards are 140 dp wide with almost square corners, a dark corner with a blue bookmark for saved titles, a ⋮ menu (long press opens it too) and a subtitle / Filipino dub line.
+- Row order and names: "Trending Anime on Kiro", "Latest Releases on Kiro", "Top Picks for You" (from what you saved and watched), "Filipino Dubs Now on Kiro", then the genre rows.
+- Bottom bar is dark gray with 24 dp icons, blue for the current tab and your profile picture on Account. Tabs are named Home, Browse, Community, My Lists and Account.
+
+## [1.0.36]
+
+- Home hero is taller (about three quarters of the screen) with the poster art filling it, and a darkened, blurred band behind the description and buttons so the text is always readable.
+- Trending Now no longer shows rank numbers.
+
+## [1.0.35]
+
+- Home looks closer to Crunchyroll: bigger 2:3 poster cards with square-ish corners, larger titles and row headings, a brighter full-bleed hero with a fade into black, a dark age-rating tile and bigger text.
+- The add-to-favourites button is now a bookmark (hero, details and the card menu); saved titles show a blue bookmark on their poster.
+
+## [1.0.34]
+
+- Home revamp in the style of Crunchyroll: a taller hero with the title's logo artwork, age rating, audio and subtitle languages, genres, description and a blue "Start Watching" button with round progress bars.
+- Every poster card shows the title's logo artwork, its audio and subtitle languages (Filipino dub where available) and a ⋮ menu.
+- Many more rows: Latest Releases, Binge-worthy Anime and a row for each big genre (action, comedy, adventure, drama, mystery, slice of life, supernatural, mecha, music, isekai, psychological, horror).
+
+## [1.0.33]
+
+- Your Library is back to its earlier look.
+
+## [1.0.32]
+
+- Search, Me, the bottom navigation bar and the admin panel are back to their earlier look.
+- Removed the shadcn-style component library (RikkaUi) and the Top Watchers code.
+
+## [1.0.31]
+
+- Admin: export all Senpai Tambayan dubbed episodes and video links as upload-ready files, upload such a file into the Filipino dub library, or do both with Import all.
+- The Tagalog Dubbed row and Search now use your own Filipino dub library; the Senpai Tambayan stream provider is removed.
+
+## [1.0.30]
+
+- Admin: "Import from Senpai Tambayan" copies every Tagalog-dubbed anime and episode into the Filipino dub library in one tap.
+
+## [1.0.29]
+
+- Fixed the Tagalog dub: Senpai Tambayan episodes now show as a **Filipino Dub** source (Filipino audio label), including the site's Server 2 videos.
+
+## [1.0.28]
+
+- New **Tagalog Dubbed** row on Home, built from the Senpai Tambayan library. Titles open the normal details page and play with Tagalog audio.
+- Dubbed titles now show up in Search too.
+- Removed Top Watchers from Home.
+
+## [1.0.27]
+
+### Changed
+- Admin panel, Me settings and the Top Watchers list now use shadcn-style cards and badges (RikkaUi).
+
+## [1.0.26]
+
+### Added
+- RikkaUi (shadcn-style components, Apache-2.0) is now part of the app and follows Kiro's colours and fonts.
+
+## [1.0.25]
+
+### Changed
+- Top Watchers: the top three now sit in order (1, 2, 3) on flat cards that match the rest of the app, with a rank pill, glowing ring, level and trophies.
+
+## [1.0.24]
+
+### Added
+- Top Watchers on Home: the ten users with the most XP, with their picture and decoration, level and trophies. The top three get a podium with glowing, animated rings and a crown for #1.
+
+### Changed
+- The Tagalog Dubbed row is no longer on Home.
+
+## [1.0.23]
+
+### Changed
+- Me: settings are grouped into rounded cards with icons.
+- Your Library: tabs are now chips, with rounder posters and tidier titles.
+
+## [1.0.22]
+
+### Changed
+- A consistent, lighter look across Schedule, Notifications and the other pages opened from Me, Your Library, Community and the bottom bar: Poppins headings, fewer divider lines and a roomier navigation bar.
+
+## [1.0.21]
+
+### Changed
+- Home banner: a short, soft description line is back, Play and Favourites are now the same size, and the schedule and notification buttons have more room between them.
+- Details page: Poppins on the title, Play, Episodes and the action tiles for a more consistent look.
+
+## [1.0.20]
+
+### Changed
+- New type pairing: Poppins for section headers and buttons, Inter for anime titles, chips and navigation labels.
+- The row of quick-jump chips under the banner is gone, for a cleaner Home.
+
+## [1.0.19]
+
+### Fixed
+- The top banner no longer gets stuck halfway between two slides.
+
+### Changed
+- The banner is shorter and cleaner: no KIRO header, no description line, and the schedule and notification buttons sit on soft circles.
+
+## [1.0.18]
+
+### Changed
+- Home is cleaner: posters show just the artwork and title, with no ratings, years or status badges. The banner no longer shows a score or year either.
+
+## [1.0.17]
+
+### Changed
+- Search has a fresh, minimal look: a rounded search field, genre chips, a tidier results header and a softer sort sheet.
+
+## [1.0.16]
+
+### Changed
+- Admin panel has a cleaner overview with total users, people online now, and active today and this week.
+
+## [1.0.15]
+
+### Added
+- Subtitle outline colour: choose Black or Navy in the player's subtitle settings.
+
+## [1.0.14]
+
+### Changed
+- Subtitles are back to the previous look (clean outline, no extra shadow), and italic lines now use the real Trebuchet MS Italic font.
+
+## [1.0.13]
+
+### Changed
+- Subtitles got a thicker black outline, a soft shadow underneath and slightly bolder letters, so they stand out on bright scenes.
+
+## [1.0.12]
+
+### Changed
+- Subtitles now match the reference exactly: Trebuchet at the same size relative to the video (a little bigger than before), with a thick black outline, in the same place near the bottom. The size follows the picture height, so it looks the same on every phone and in the small party picture.
+
+## [1.0.11]
+
+### Changed
+- Subtitles now really use the anime look: white Trebuchet text with a thick black outline, centred two-line captions sitting just above the bottom of the video, and italics for inner thoughts. The player draws them itself, so the outline is as thick as in the reference instead of a thin edge.
+- The subtitle preview in the player settings is the same view, so it shows exactly what you will see.
+
+## [1.0.10]
+
+### Changed
+- A new subtitle look: Trebuchet MS with a thick black outline and no box, placed just above the bottom of the video, with italics for inner thoughts. Your saved subtitle style is reset once to this look; size and fade are kept.

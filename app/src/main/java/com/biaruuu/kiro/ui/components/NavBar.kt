@@ -1,0 +1,208 @@
+package com.biaruuu.kiro.ui.components
+
+import androidx.compose.foundation.layout.defaultMinSize
+import androidx.annotation.DrawableRes
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
+import com.biaruuu.kiro.ui.i18n.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.biaruuu.kiro.ui.theme.KiroBackground
+import com.biaruuu.kiro.ui.theme.KiroAccent
+import com.biaruuu.kiro.ui.theme.KiroBlue
+import androidx.compose.foundation.border
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+
+/** Hairline between the bar and the content, same as in the design. */
+private val DividerColor = Color(0xFF232328)
+
+/** The bottom bar is a dark gray, not black, like the reference. */
+private val NavBackground = Color(0xFF1C1C1E)
+
+/** One destination. Idle uses the outline Fluent icon, selected uses the filled one in white, idle ones are muted gray. */
+data class NavDestination(
+    val label: String,
+    @DrawableRes val icon: Int,
+    @DrawableRes val iconSelected: Int,
+    val badge: Boolean = false,
+    /** A number on the icon (new messages); 0 hides it. */
+    val count: Int = 0,
+    /** Show the signed-in user's picture instead of the icon (the Account tab). */
+    val avatar: Boolean = false,
+)
+
+@Composable
+private fun NavItem(
+    destination: NavDestination,
+    selected: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val tint = if (selected) KiroBlue else Color.White
+    Column(
+        modifier = modifier
+            .selectable(
+                selected = selected,
+                onClick = onClick,
+                role = Role.Tab,
+                // Flat design: no ripple blob, the colour change is the feedback.
+                indication = null,
+                interactionSource = remember { MutableInteractionSource() },
+            ),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center,
+    ) {
+        Box(modifier = Modifier.height(24.dp).offset(y = (-3).dp), contentAlignment = Alignment.Center) {
+            if (destination.avatar) {
+                val profile by com.biaruuu.kiro.data.ProfileRepository.profile.collectAsState()
+                Box(
+                    Modifier.size(24.dp).clip(CircleShape).then(if (selected) Modifier.border(2.dp, KiroBlue, CircleShape) else Modifier),
+                ) {
+                    com.biaruuu.kiro.ui.auth.Avatar(profile.avatar, profile.username.ifBlank { "K" }, 24.dp)
+                }
+            } else {
+                Icon(
+                    painter = painterResource(if (selected) destination.iconSelected else destination.icon),
+                    contentDescription = null,
+                    tint = tint,
+                    modifier = Modifier.size(24.dp),
+                )
+            }
+            if (destination.count > 0) {
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.TopEnd)
+                        .offset(x = 6.dp, y = (-4).dp)
+                        .defaultMinSize(minWidth = 17.dp, minHeight = 17.dp)
+                        .clip(androidx.compose.foundation.shape.RoundedCornerShape(9.dp))
+                        .background(Color(0xFFED4245))
+                        .padding(horizontal = 4.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        text = if (destination.count > 99) "99+" else destination.count.toString(),
+                        color = Color.White,
+                        fontSize = 10.sp,
+                        fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
+                        maxLines = 1,
+                    )
+                }
+            } else if (destination.badge) {
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.TopEnd)
+                        .offset(x = (-8).dp, y = 3.dp)
+                        .size(6.dp)
+                        .clip(CircleShape)
+                        .background(KiroAccent),
+                )
+            }
+        }
+        Text(
+            text = destination.label,
+            color = tint,
+            fontSize = 11.sp,
+            lineHeight = 14.sp,
+            fontWeight = FontWeight.Normal,
+            maxLines = 1,
+            modifier = Modifier.padding(top = 4.dp),
+        )
+    }
+}
+
+/** Phone bottom bar: flat dark gray, no divider. */
+@Composable
+fun KiroBottomBar(
+    destinations: List<NavDestination>,
+    selectedIndex: Int,
+    onSelect: (Int) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Column(modifier = modifier.background(NavBackground)) {
+        Row(
+            modifier = Modifier
+                .navigationBarsPadding()
+                .fillMaxWidth()
+                .height(56.dp),
+        ) {
+            destinations.forEachIndexed { index, destination ->
+                NavItem(
+                    destination = destination,
+                    selected = index == selectedIndex,
+                    onClick = { onSelect(index) },
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight(),
+                )
+            }
+        }
+    }
+}
+
+/** Tablet / landscape: the same items stacked on the left edge, with a divider on the right. */
+@Composable
+fun KiroSideRail(
+    destinations: List<NavDestination>,
+    selectedIndex: Int,
+    onSelect: (Int) -> Unit,
+    width: androidx.compose.ui.unit.Dp,
+    modifier: Modifier = Modifier,
+) {
+    Row(modifier = modifier.fillMaxHeight().background(KiroBackground)) {
+        Column(
+            modifier = Modifier
+                .width(width)
+                .fillMaxHeight()
+                .statusBarsPadding()
+                .navigationBarsPadding(),
+            verticalArrangement = Arrangement.Center,
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            destinations.forEachIndexed { index, destination ->
+                NavItem(
+                    destination = destination,
+                    selected = index == selectedIndex,
+                    onClick = { onSelect(index) },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(72.dp),
+                )
+            }
+        }
+        Box(
+            modifier = Modifier
+                .width(1.dp)
+                .fillMaxSize()
+                .background(DividerColor),
+        )
+    }
+}

@@ -1,0 +1,213 @@
+package com.biaruuu.kiro.ui.components
+
+import com.biaruuu.kiro.ui.theme.KiroText
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
+import com.biaruuu.kiro.ui.i18n.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import coil.compose.AsyncImage
+import com.biaruuu.kiro.data.Anime
+import com.biaruuu.kiro.ui.theme.KiroAccent
+import com.biaruuu.kiro.ui.theme.KiroSurface
+import com.biaruuu.kiro.ui.theme.LocalDimens
+
+private fun parseColor(hex: String?): Color? {
+    if (hex.isNullOrBlank()) return null
+    return try {
+        Color(android.graphics.Color.parseColor(hex))
+    } catch (_: IllegalArgumentException) {
+        null
+    }
+}
+
+/** Poster shape used everywhere: slightly wider than 2:3, as in the reference. */
+const val PosterAspect = 0.705f
+
+/** Short tag shown in the poster corner, like the "ORIGINAL" tag in the design. */
+private fun statusTag(status: String?): String? = when (status) {
+    "RELEASING" -> "AIRING"
+    "NOT_YET_RELEASED" -> "UPCOMING"
+    else -> null
+}
+
+/** Portrait poster with the title underneath, used in rows and in the search grid. */
+@Composable
+fun PosterCard(
+    anime: Anime,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    titleMaxLines: Int = 2,
+    tagAtBottom: Boolean = false,
+    /** Slimmer look used by the search grid: flatter poster, 13 sp title. */
+    compact: Boolean = false,
+    /** Home rows: a clean poster and title only, with no score, year or status badge. */
+    detail: Boolean = false,
+) {
+    val placeholder = remember(anime.id) { parseColor(anime.coverColor) ?: KiroSurface }
+    val tag = remember(anime.id) { statusTag(anime.status) }
+
+    Column(modifier = modifier.clickable(onClick = onClick)) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .aspectRatio(if (compact) 0.707f else PosterAspect)
+                .clip(RoundedCornerShape(if (detail) 14.dp else 10.dp))
+                .background(KiroSurface)
+                .border(0.5.dp, Color.White.copy(alpha = 0.08f), RoundedCornerShape(if (detail) 14.dp else 10.dp)),
+        ) {
+            AsyncImage(
+                model = anime.posterUrl,
+                contentDescription = anime.displayTitle,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize(),
+            )
+            if (tag != null && !detail) {
+                // Small pill like the reference. Home rows pin it to the top-right corner,
+                // the search grid floats it at the bottom-right.
+                val pillShape = RoundedCornerShape(50)
+                Text(
+                    text = tag,
+                    color = KiroText,
+                    fontSize = if (compact) 10.sp else 9.sp,
+                    lineHeight = 12.sp,
+                    fontWeight = FontWeight.Medium,
+                    maxLines = 1,
+                    modifier = Modifier
+                        .align(if (tagAtBottom) Alignment.BottomEnd else Alignment.TopEnd)
+                        .padding(6.dp)
+                        .clip(pillShape)
+                        .background(Color.Black.copy(alpha = 0.6f))
+                        .padding(horizontal = 8.dp, vertical = 3.dp),
+                )
+            }
+        }
+        Spacer(Modifier.height(if (compact) 7.dp else 10.dp))
+        Text(
+            text = anime.displayTitle,
+            style = MaterialTheme.typography.bodyLarge,
+            fontSize = if (compact) 12.5.sp else androidx.compose.ui.unit.TextUnit.Unspecified,
+            lineHeight = if (compact) 17.sp else 21.sp,
+            fontWeight = FontWeight.Medium,
+            color = MaterialTheme.colorScheme.onBackground,
+            maxLines = titleMaxLines,
+            overflow = TextOverflow.Ellipsis,
+        )
+    }
+}
+
+/** A titled horizontal row of poster cards. Card size follows the screen width. */
+@Composable
+fun AnimeRow(
+    title: String,
+    items: List<Anime>,
+    onAnimeClick: (Anime) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val dims = LocalDimens.current
+    val dubbed by com.biaruuu.kiro.data.TagalogDub.shows.collectAsState()
+    val dubIds = remember(dubbed) { dubbed.map { it.id }.toHashSet() }
+    Column(modifier = modifier) {
+        SectionHeading(title, Modifier.padding(horizontal = dims.gutter))
+        Spacer(Modifier.height(14.dp))
+        LazyRow(
+            contentPadding = PaddingValues(horizontal = dims.gutter),
+            horizontalArrangement = Arrangement.spacedBy(dims.cardSpacing),
+        ) {
+            items(items, key = { it.id }, contentType = { "poster" }) { anime ->
+                CrPosterCard(
+                    anime = anime,
+                    onClick = { onAnimeClick(anime) },
+                    dubbed = anime.id in dubIds,
+                    modifier = Modifier.width(dims.cardWidth),
+                )
+            }
+        }
+    }
+}
+
+/** "Top 10" row: the same cards with a small rank pill in the corner of each poster. */
+@Composable
+fun RankedRow(
+    title: String,
+    items: List<Anime>,
+    onAnimeClick: (Anime) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val dims = LocalDimens.current
+    val dubbed by com.biaruuu.kiro.data.TagalogDub.shows.collectAsState()
+    val dubIds = remember(dubbed) { dubbed.map { it.id }.toHashSet() }
+    Column(modifier = modifier) {
+        SectionHeading(title, Modifier.padding(horizontal = dims.gutter))
+        Spacer(Modifier.height(14.dp))
+        LazyRow(
+            contentPadding = PaddingValues(horizontal = dims.gutter),
+            horizontalArrangement = Arrangement.spacedBy(dims.cardSpacing),
+        ) {
+            itemsIndexed(items, key = { _, anime -> anime.id }, contentType = { _, _ -> "ranked" }) { index, anime ->
+                CrPosterCard(
+                    anime = anime,
+                    onClick = { onAnimeClick(anime) },
+                    dubbed = anime.id in dubIds,
+                    modifier = Modifier.width(dims.cardWidth),
+                )
+            }
+        }
+    }
+}
+
+/** Row heading: Poppins Bold 18 sp, one line. It shrinks (down to 15 sp) instead of ever being cut with "...". */
+@Composable
+fun SectionHeading(title: String, modifier: Modifier = Modifier) {
+    var size by remember(title) { mutableStateOf(18f) }
+    Text(
+        text = title,
+        color = Color.White,
+        fontFamily = com.biaruuu.kiro.ui.theme.CrBrand,
+        fontWeight = FontWeight.Bold,
+        fontSize = size.sp,
+        lineHeight = (size + 6f).sp,
+        letterSpacing = 0.sp,
+        maxLines = 1,
+        softWrap = false,
+        overflow = TextOverflow.Clip,
+        onTextLayout = { if (it.hasVisualOverflow && size > 15f) size -= 0.5f },
+        modifier = modifier,
+    )
+}

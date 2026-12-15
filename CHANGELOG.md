@@ -1,3 +1,11 @@
+## [1.0.69]
+
+- Explore 16 Anime Genres with illustrated tiles and matching icons.
+- Open a genre to browse Popular, New and related anime. New shows when each title last aired.
+- Tap View All to sort and filter an entire row. Go back to return to your spot.
+- Watchlist bookmarks now have a larger diagonal corner and update across Browse and search.
+- Test build: not yet checked on a device.
+
 ## [1.0.68]
 
 - Language chips now sit below each title and always show EN / EN for audio and subtitles. Shows with a Filipino dub also show FIL.

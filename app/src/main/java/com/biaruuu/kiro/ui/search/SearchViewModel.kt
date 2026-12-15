@@ -58,8 +58,8 @@ data class FeedState(
     val loaded: Boolean = false,
 )
 
-private val SERIES_FORMATS = listOf("TV", "TV_SHORT", "ONA", "OVA", "SPECIAL")
-private val MOVIE_FORMATS = listOf("MOVIE")
+internal val SERIES_FORMATS = listOf("TV", "TV_SHORT", "ONA", "OVA", "SPECIAL")
+internal val MOVIE_FORMATS = listOf("MOVIE")
 
 internal fun SearchUiState.matchesEpisode(anime: Anime, dubIds: Set<Int>): Boolean =
     (genre == null || genre in anime.genres) &&

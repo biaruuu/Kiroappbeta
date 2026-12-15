@@ -5,7 +5,7 @@ import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
 
-data class NewEpisode(val anime: Anime, val airedAtSec: Long, val episode: Int)
+data class NewEpisode(val anime: Anime, val airedAtSec: Long, val episode: Int, val tags: List<String>)
 data class NewEpisodesPage(val items: List<NewEpisode>, val hasNext: Boolean)
 
 /**
@@ -38,6 +38,13 @@ object AniListRepository {
         formats: List<String>? = null, statuses: List<String>? = null,
     ): SearchResult =
         await<SearchResult> { callback -> AniListApi.search(query, genre, sort, page, formats, statuses, callback) }
+
+    suspend fun genrePage(
+        page: Int, genres: List<String>, tags: List<String>, sort: SortOrder,
+        formats: List<String>, ids: List<Int>,
+    ): SearchResult = await { callback ->
+        AniListApi.genrePage(page, genres, tags, sort, formats, ids, callback)
+    }
 
     // Reuse the exact time bounds for the list cache lifetime. The POST body is the disk cache key.
     private var lastWindowEnd = 0L

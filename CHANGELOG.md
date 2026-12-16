@@ -1,3 +1,11 @@
+## [1.0.70]
+
+- Browse Home with a darker header, larger Kiro mark, featured artwork and a playback button that uses your watch history.
+- Find trending anime, recent episodes, Filipino dubs when available, and recommendations based on what you watch.
+- Open a title to see its artwork, rating and episode list. Playback and watchlist controls stay in reach as you scroll.
+- Tap the season name to switch seasons or verified parts. Episode progress, sorting and downloads follow your selection.
+- Test build: not yet checked on a device.
+
 ## [1.0.69]
 
 - Explore 16 Anime Genres with illustrated tiles and matching icons.

@@ -135,27 +135,14 @@ internal class CardActions(
     val isCompleted: (Anime) -> Boolean,
 )
 
-/**
- * Browse: All Anime (2-column poster grid with Sort / Filter pages), Simulcasts (airing now) and Anime Genres.
- * The search icon opens the search field with recents and suggestions.
- */
 @Composable
-fun BrowseScreen(
-    gridState: LazyGridState,
+internal fun rememberCardActions(
     onAnimeClick: (Anime) -> Unit,
     onPlay: (Int, Int) -> Unit,
-    onOpenRoute: (String) -> Unit,
-    refreshKey: Int,
-    modifier: Modifier = Modifier,
-    viewModel: SearchViewModel = viewModel(),
-) {
+    dubIds: Set<Int>,
+    refreshKey: Int = 0,
+): CardActions {
     val context = LocalContext.current
-    val state by viewModel.state.collectAsStateWithLifecycle()
-    val sim by viewModel.simulcasts.collectAsStateWithLifecycle()
-    val dubAll by TagalogDub.shows.collectAsStateWithLifecycle()
-    LaunchedEffect(Unit) { TagalogDub.warm() }
-    val dubIds = remember(dubAll) { dubAll.map { it.id }.toSet() }
-
     var listVersion by remember { mutableIntStateOf(0) }
     DisposableEffect(context) {
         val unsubscribe = MyListStore.observe(context) { listVersion++ }
@@ -163,7 +150,7 @@ fun BrowseScreen(
     }
     val inList = remember(refreshKey, listVersion) { MyListStore.all(context).map { it.id }.toSet() }
 
-    val actions = CardActions(
+    return CardActions(
         inList = inList,
         dubIds = dubIds,
         open = onAnimeClick,
@@ -195,6 +182,29 @@ fun BrowseScreen(
         },
         isCompleted = { a -> WatchedStore.isCompleted(context, a.id) },
     )
+}
+
+/**
+ * Browse: All Anime (2-column poster grid with Sort / Filter pages), Simulcasts (airing now) and Anime Genres.
+ * The search icon opens the search field with recents and suggestions.
+ */
+@Composable
+fun BrowseScreen(
+    gridState: LazyGridState,
+    onAnimeClick: (Anime) -> Unit,
+    onPlay: (Int, Int) -> Unit,
+    onOpenRoute: (String) -> Unit,
+    refreshKey: Int,
+    modifier: Modifier = Modifier,
+    viewModel: SearchViewModel = viewModel(),
+) {
+    val state by viewModel.state.collectAsStateWithLifecycle()
+    val sim by viewModel.simulcasts.collectAsStateWithLifecycle()
+    val dubAll by TagalogDub.shows.collectAsStateWithLifecycle()
+    LaunchedEffect(Unit) { TagalogDub.warm() }
+    val dubIds = remember(dubAll) { dubAll.map { it.id }.toSet() }
+
+    val actions = rememberCardActions(onAnimeClick, onPlay, dubIds, refreshKey)
 
     // "Dubbed" shows the Filipino dub list (already on the device) narrowed by the same genre/format/search.
     val dubMode = state.language == 2 && !state.showingNew

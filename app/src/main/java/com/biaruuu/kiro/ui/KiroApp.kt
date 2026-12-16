@@ -384,7 +384,7 @@ private fun KiroScaffold() {
                 TAB_HOME -> com.biaruuu.kiro.ui.theme.CrunchyrollType { HomeScreen(
                     listState = homeListState,
                     onAnimeClick = onAnimeClick,
-                    onPlay = onAnimeClick,
+                    visible = backStack.isEmpty() && tab == TAB_HOME,
                     onContinue = { id, ep -> openRoute("p:$id:$ep") },
                     onNotifications = { backStack.add("s:notifications") },
                     onSchedule = { backStack.add("sched") },

@@ -75,8 +75,8 @@ public final class AniListApi {
 
     private static final String HOME_QUERY =
             "query Home($season: MediaSeason, $seasonYear: Int) { "
-                    + rowQuery("trending", TRENDING_COUNT, "sort: TRENDING_DESC")
-                    .replace("...M }", "...M tags { name rank isMediaSpoiler } }") + " "
+                    + rowQuery("trending", TRENDING_COUNT, "status_in: [RELEASING, FINISHED], sort: TRENDING_DESC")
+                    .replace("...M }", "...M nextAiringEpisode { episode } tags { name rank isMediaSpoiler } }") + " "
                     + rowQuery("season", ROW_SIZE,
                     "season: $season, seasonYear: $seasonYear, sort: POPULARITY_DESC") + " "
                     + rowQuery("popular", ROW_SIZE, "sort: POPULARITY_DESC") + " "
@@ -92,7 +92,7 @@ public final class AniListApi {
 
     private static final String HOME_MORE_A =
             "query HomeMoreA { "
-                    + rowQuery("latest", ROW_SIZE, "status: RELEASING, sort: START_DATE_DESC") + " "
+                    + rowQuery("fresh", ROW_SIZE, "status: RELEASING, sort: TRENDING_DESC") + " "
                     + rowQuery("binge", ROW_SIZE, "status: FINISHED, episodes_greater: 11, sort: SCORE_DESC") + " "
                     + rowQuery("action", ROW_SIZE, "genre: \"Action\", sort: TRENDING_DESC") + " "
                     + rowQuery("comedy", ROW_SIZE, "genre: \"Comedy\", sort: TRENDING_DESC") + " "
@@ -219,7 +219,17 @@ public final class AniListApi {
             if (hero.isEmpty() && sections.isEmpty()) {
                 throw new IOException("AniList returned no anime. Please try again.");
             }
-            return new HomeContent(hero, sections);
+            Map<Integer, Integer> aired = new HashMap<>();
+            JSONObject page = data.optJSONObject("trending");
+            JSONArray media = page != null ? page.optJSONArray("media") : null;
+            for (int i = 0; media != null && i < media.length(); i++) {
+                JSONObject entry = media.optJSONObject(i);
+                JSONObject next = entry != null ? entry.optJSONObject("nextAiringEpisode") : null;
+                if (next != null && next.optInt("episode") > 0) {
+                    aired.put(entry.optInt("id"), next.optInt("episode") - 1);
+                }
+            }
+            return new HomeContent(hero, sections, aired);
         }, callback);
     }
 
@@ -230,7 +240,7 @@ public final class AniListApi {
         return post(a ? HOME_MORE_A : HOME_MORE_B, new JSONObject(), data -> {
             List<HomeSection> out = new ArrayList<>();
             if (a) {
-                addSection(out, "Latest Releases", mediaList(data, "latest"));
+                addSection(out, "Start Something New", mediaList(data, "fresh"));
                 addSection(out, "Binge-worthy Anime", mediaList(data, "binge"));
                 addSection(out, "Action-Packed Battles", mediaList(data, "action"));
                 addSection(out, "Laugh Out Loud", mediaList(data, "comedy"));
